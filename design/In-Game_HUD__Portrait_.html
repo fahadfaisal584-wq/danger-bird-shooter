@@ -1,0 +1,234 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bird Blaster — In-Game HUD</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="f909989c2f29c29e===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'coin-gold': '#F59E0B',
+        'on-coin-gold': '#261813',
+        'sky-tint': '#E0F2FE',
+        'meadow-tint': '#DCFCE7',
+        'ink-border': '#261813',
+        'light-primary': '#A33900',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#CC4900',
+        'light-on-primary-container': '#FFFBFF',
+        'light-secondary': '#006398',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#5BB8FE',
+        'light-on-secondary-container': '#00476E',
+        'light-tertiary': '#006B2C',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#00873A',
+        'light-on-tertiary-container': '#F7FFF2',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F6',
+        'light-on-background': '#261813',
+        'light-surface': '#FFF8F6',
+        'light-surface-dim': '#EFD4CB',
+        'light-surface-bright': '#FFF8F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF1EC',
+        'light-surface-container': '#FFE9E2',
+        'light-surface-container-high': '#FEE2D9',
+        'light-surface-container-highest': '#F8DDD4',
+        'light-on-surface': '#261813',
+        'light-surface-variant': '#FFDBCE',
+        'light-on-surface-variant': '#5A4138',
+        'light-outline': '#8E7166',
+        'light-outline-variant': '#E2BFB2',
+        'light-inverse-surface': '#3D2D27',
+        'light-inverse-on-surface': '#FFEDE7',
+        'light-inverse-primary': '#FFB599',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#FFB599',
+        'dark-on-primary': '#5A1C00',
+        'dark-primary-container': '#F66018',
+        'dark-on-primary-container': '#401100',
+        'dark-secondary': '#93CCFF',
+        'dark-on-secondary': '#003351',
+        'dark-secondary-container': '#3198DC',
+        'dark-on-secondary-container': '#001221',
+        'dark-tertiary': '#62DF7D',
+        'dark-on-tertiary': '#003914',
+        'dark-tertiary-container': '#1CA64D',
+        'dark-on-tertiary-container': '#00270C',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1D100B',
+        'dark-on-background': '#F8DDD4',
+        'dark-surface': '#1D100B',
+        'dark-surface-dim': '#1D100B',
+        'dark-surface-bright': '#46352F',
+        'dark-surface-container-lowest': '#170B07',
+        'dark-surface-container-low': '#261813',
+        'dark-surface-container': '#2B1C17',
+        'dark-surface-container-high': '#362621',
+        'dark-surface-container-highest': '#42312B',
+        'dark-on-surface': '#F8DDD4',
+        'dark-surface-variant': '#5A4138',
+        'dark-on-surface-variant': '#E2BFB2',
+        'dark-outline': '#A98A7E',
+        'dark-outline-variant': '#5A4138',
+        'dark-inverse-surface': '#F8DDD4',
+        'dark-inverse-on-surface': '#3D2D27',
+        'dark-inverse-primary': '#A73A00',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Titan One"', 'sans-serif'],
+        'headline': ['"Titan One"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '52px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '28px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '180ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700&amp;family=Titan+One&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="relative min-h-screen max-w-[390px] mx-auto flex flex-col justify-between overflow-hidden border-x-2 border-ink-border">
+
+    <!-- Full-bleed Cartoon Playfield Background -->
+    <img src="https://lh3.googleusercontent.com/aida/ALJJyrBdQF52_PWUteRiY5sJ65i46khRcXUrLB_GEjIlTPtN56VChL0IFaKWdXymTPfHp0mLbqWbCfSoZAi44zHVdKJamuka4Xa8UgUtkBRiBU0PQmJ7UC9cact-PogfUPRTO6MwafH5YoDYi9eL7CFV9cvfXaEAq5Mf-yJFiJyn-Hn4R-oB16GWcBvWgnNQrlFd9p_xBMAbO9gMVKzwnihJjfc2LXfuTKOELi36lbgg8Wx_DkinM0C_3T6-bcBi_RQJYw" alt="Sunlit countryside meadow playfield with cartoon birds" class="absolute inset-0 w-full h-full object-cover pointer-events-none select-none" data-stitch-original-src="ccd0549ca4c76751===../../images/gameplay_meadow_scene.jpg">
+
+    <!-- Top HUD Bar -->
+    <header class="relative z-10 px-gutter-sm pt-gutter-md flex items-start justify-between gap-gutter-xs min-w-0">
+
+      <!-- Top-Left: Health Bar -->
+      <div class="flex flex-col gap-gutter-xs bg-light-surface-container-lowest/95 border-2 border-b-4 border-ink-border rounded-md px-gutter-sm py-gutter-xs shrink-0">
+        <div class="flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-[18px] text-light-error" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">favorite</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface tabular-nums">4/5</span>
+        </div>
+        <div class="flex items-center gap-gutter-xs" role="progressbar" aria-valuenow="4" aria-valuemin="0" aria-valuemax="5" aria-label="Cannon health">
+          <span class="w-3.5 h-2.5 rounded-sm bg-light-tertiary border border-ink-border"></span>
+          <span class="w-3.5 h-2.5 rounded-sm bg-light-tertiary border border-ink-border"></span>
+          <span class="w-3.5 h-2.5 rounded-sm bg-light-tertiary border border-ink-border"></span>
+          <span class="w-3.5 h-2.5 rounded-sm bg-light-tertiary border border-ink-border"></span>
+          <span class="w-3.5 h-2.5 rounded-sm bg-light-surface-container-highest border border-ink-border"></span>
+        </div>
+      </div>
+
+      <!-- Top-Center: Wave Indicator -->
+      <div class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-lowest border-2 border-b-4 border-ink-border shrink-0">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface tabular-nums whitespace-nowrap">WAVE 04</span>
+      </div>
+
+      <!-- Top-Right: Score + Pause + Coin Counter -->
+      <div class="flex flex-col items-end gap-gutter-xs min-w-0 shrink-0">
+        <div class="flex items-center gap-gutter-xs">
+          <div class="px-gutter-sm py-gutter-xs rounded-md bg-light-surface-container-lowest border-2 border-b-4 border-ink-border text-end">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface tabular-nums">5,230</span>
+          </div>
+
+          <!-- COMPONENT: button-icon -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Pause game" class="inline-flex items-center justify-center w-[48px] h-[48px] rounded-md bg-light-surface-container-lowest text-light-on-surface border-2 border-b-4 border-ink-border transition-transform duration-state-change ease-state-change hover:bg-light-surface-container-low active:translate-y-0.5 active:border-b-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-border">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">pause</span>
+          </button>
+        </div>
+
+        <!-- Run Coin Counter directly under Score -->
+        <!-- COMPONENT: badge-numeric -->
+        <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-coin-gold text-on-coin-gold border-2 border-ink-border font-label text-label-sm tabular-nums">
+          <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">monetization_on</span>
+          <span data-design-text-token="label-sm">140</span>
+        </span>
+      </div>
+    </header>
+
+    <!-- Mid-Screen Wave Banner & Aim Reticle -->
+    <main class="relative z-10 flex-1 flex flex-col items-center justify-between py-gutter-lg px-page-margin pointer-events-none">
+      <!-- Slide-in Wave Banner -->
+      <div class="px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary border-2 border-b-4 border-ink-border">
+        <span data-design-text-token="title-md" class="font-title text-title-md tabular-nums">Wave 4 · Meadow Flock</span>
+      </div>
+
+      <!-- Tap Aim Target Indicator -->
+      <div class="flex flex-col items-center gap-gutter-xs">
+        <div class="w-12 h-12 rounded-full border-2 border-dashed border-ink-border bg-light-surface-container-lowest/75 flex items-center justify-center">
+          <span class="w-3 h-3 rounded-full bg-light-primary border border-ink-border"></span>
+        </div>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-lowest border-2 border-ink-border text-light-on-surface">Tap anywhere to shoot!</span>
+      </div>
+    </main>
+
+    <!-- Bottom Center: Player Cannon -->
+    <footer class="relative z-10 pb-gutter-md flex flex-col items-center justify-end pointer-events-none">
+      <svg width="96" height="84" viewBox="0 0 96 84" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Player cannon">
+        <!-- Cannon Barrel aimed slightly right -->
+        <g transform="rotate(14 48 56)">
+          <rect x="36" y="8" width="24" height="48" rx="10" fill="#CC4900" stroke="#261813" stroke-width="4"></rect>
+          <rect x="32" y="4" width="32" height="12" rx="6" fill="#F59E0B" stroke="#261813" stroke-width="4"></rect>
+        </g>
+        <!-- Cannon Base -->
+        <path d="M22 72C22 57.6406 33.6406 46 48 46C62.3594 46 74 57.6406 74 72V76H22V72Z" fill="#006398" stroke="#261813" stroke-width="4"></path>
+        <circle cx="48" cy="60" r="8" fill="#F59E0B" stroke="#261813" stroke-width="3"></circle>
+      </svg>
+    </footer>
+
+  </div>
+
+
+</body></html>

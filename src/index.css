@@ -1,0 +1,168 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-coin-gold: #F59E0B;
+  --color-on-coin-gold: #261813;
+  --color-sky-tint: #E0F2FE;
+  --color-meadow-tint: #DCFCE7;
+  --color-ink-border: #261813;
+
+  --color-light-primary: #A33900;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #CC4900;
+  --color-light-on-primary-container: #FFFBFF;
+  --color-light-secondary: #006398;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #5BB8FE;
+  --color-light-on-secondary-container: #00476E;
+  --color-light-tertiary: #006B2C;
+  --color-light-on-tertiary: #FFFFFF;
+  --color-light-tertiary-container: #00873A;
+  --color-light-on-tertiary-container: #F7FFF2;
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FFDAD6;
+  --color-light-on-error-container: #93000A;
+  --color-light-background: #FFF8F6;
+  --color-light-on-background: #261813;
+  --color-light-surface: #FFF8F6;
+  --color-light-surface-dim: #EFD4CB;
+  --color-light-surface-bright: #FFF8F6;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #FFF1EC;
+  --color-light-surface-container: #FFE9E2;
+  --color-light-surface-container-high: #FEE2D9;
+  --color-light-surface-container-highest: #F8DDD4;
+  --color-light-on-surface: #261813;
+  --color-light-surface-variant: #FFDBCE;
+  --color-light-on-surface-variant: #5A4138;
+  --color-light-outline: #8E7166;
+  --color-light-outline-variant: #E2BFB2;
+  --color-light-inverse-surface: #3D2D27;
+  --color-light-inverse-on-surface: #FFEDE7;
+  --color-light-inverse-primary: #FFB599;
+
+  --color-dark-primary: #FFB599;
+  --color-dark-on-primary: #5A1C00;
+  --color-dark-primary-container: #F66018;
+  --color-dark-on-primary-container: #401100;
+  --color-dark-secondary: #93CCFF;
+  --color-dark-on-secondary: #003351;
+  --color-dark-secondary-container: #3198DC;
+  --color-dark-on-secondary-container: #001221;
+  --color-dark-tertiary: #62DF7D;
+  --color-dark-on-tertiary: #003914;
+  --color-dark-tertiary-container: #1CA64D;
+  --color-dark-on-tertiary-container: #00270C;
+  --color-dark-error: #FFB4AB;
+  --color-dark-on-error: #690005;
+  --color-dark-error-container: #93000A;
+  --color-dark-on-error-container: #FFDAD6;
+  --color-dark-background: #1D100B;
+  --color-dark-on-background: #F8DDD4;
+  --color-dark-surface: #1D100B;
+  --color-dark-surface-dim: #1D100B;
+  --color-dark-surface-bright: #46352F;
+  --color-dark-surface-container-lowest: #170B07;
+  --color-dark-surface-container-low: #261813;
+  --color-dark-surface-container: #2B1C17;
+  --color-dark-surface-container-high: #362621;
+  --color-dark-surface-container-highest: #42312B;
+  --color-dark-on-surface: #F8DDD4;
+  --color-dark-surface-variant: #5A4138;
+  --color-dark-on-surface-variant: #E2BFB2;
+  --color-dark-outline: #A98A7E;
+  --color-dark-outline-variant: #5A4138;
+
+  --font-display: "Titan One", sans-serif;
+  --font-headline: "Titan One", sans-serif;
+  --font-title: "Inter", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-label: "Inter", sans-serif;
+
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+}
+
+.icon-filled {
+  font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+}
+
+.text-display-lg-mobile {
+  font-size: 32px;
+  line-height: 36px;
+  letter-spacing: 0.25px;
+  font-weight: 400;
+}
+
+.text-headline-md {
+  font-size: 24px;
+  line-height: 28px;
+  letter-spacing: 0.2px;
+  font-weight: 400;
+}
+
+.text-title-md {
+  font-size: 18px;
+  line-height: 24px;
+  letter-spacing: 0px;
+  font-weight: 700;
+}
+
+.text-body-md {
+  font-size: 15px;
+  line-height: 22px;
+  letter-spacing: 0px;
+  font-weight: 500;
+}
+
+.text-label-lg {
+  font-size: 16px;
+  line-height: 20px;
+  letter-spacing: 0.1px;
+  font-weight: 700;
+}
+
+.text-label-sm {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  font-weight: 700;
+}
+
+@keyframes waveBannerIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-wave-banner {
+  animation: waveBannerIn 180ms cubic-bezier(0.2, 0, 0, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-wave-banner {
+    animation: none;
+  }
+}

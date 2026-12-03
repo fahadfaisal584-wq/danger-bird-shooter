@@ -1,0 +1,6 @@
+{
+  "name": "Bird Blaster",
+  "description": "Tap-to-shoot cartoon arcade cannon game. Blast endless bird waves, collect coins, and beat your personal best.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
